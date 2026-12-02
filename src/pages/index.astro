@@ -1,19 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import { person, caseStudies, games, experience, skills, education } from '../data/content';
+import { person, independent, production, experience, skills, education } from '../data/content';
+import type { Project } from '../data/content';
+
+const sections: { id: string; title: string; text: string; items: Project[] }[] = [
+	{
+		id: 'projects',
+		title: 'Independent projects',
+		text: 'Projects I start and build on my own, from the first idea to tested, working software.',
+		items: independent,
+	},
+	{
+		id: 'production',
+		title: 'Production work',
+		text: 'Three systems I designed, built and still run as a company’s sole engineer. Each has a written case study with the decisions, bugs and results.',
+		items: production,
+	},
+];
+const lead = sections[0].items[0].id;
 ---
 
 <Base
-	title="Victor Curran · Full-stack engineer"
-	description="Victor Curran is a full-stack engineer and CS student who builds and runs production systems: a team messaging platform, an accounting automation pipeline, and a headless storefront."
+	title="Victor Curran · Software engineer"
+	description="Victor Curran is a software engineer and CS student. Independent projects include Parity, a Maya and Blender to Unreal pipeline, and a co-op Roblox game; production work includes a team messaging platform, an accounting automation pipeline and a headless storefront."
 >
-	<a class="skip" href="#work">Skip to work</a>
+	<a class="skip" href="#projects">Skip to projects</a>
 
 	<header class="col top" data-enter>
 		<a class="mark" href="/" aria-label="Victor Curran, home">Victor Curran</a>
 		<nav aria-label="Sections">
-			<a href="#work">Work</a>
-			<a href="#games">Games</a>
+			<a href="#projects">Projects</a>
+			<a href="#production">Production work</a>
 			<a href="#experience">Experience</a>
 			<a class="btn" href={`mailto:${person.email}`}>Email me</a>
 		</nav>
@@ -22,7 +39,7 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 	<main>
 		<section class="col intro" aria-labelledby="intro-title">
 			<h1 id="intro-title" data-enter>
-				Full-stack engineer and CS student building software that <span class="nowrap">runs in production.</span>
+				Software engineer and CS student building apps, tools and games <span class="nowrap">end to end.</span>
 			</h1>
 			<p class="lede" data-enter>{person.pitch}</p>
 			<p class="status" data-enter>
@@ -36,120 +53,114 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 			</p>
 		</section>
 
-		<section id="work" class="work" aria-labelledby="work-title">
-			<div class="col section-head" data-enter>
-				<h2 id="work-title">Case studies</h2>
-				<p>Three production systems I designed, built, and run. Each has a written case study with the decisions, bugs, and results.</p>
-			</div>
+		{sections.map((sec, si) => (
+			<section id={sec.id} class="work" aria-labelledby={`${sec.id}-title`}>
+				<div class="col section-head" data-enter={si === 0 ? '' : undefined}>
+					<h2 id={`${sec.id}-title`}>{sec.title}</h2>
+					<p>{sec.text}</p>
+				</div>
 
-			{caseStudies.map((cs, i) => (
-				<article class="case" id={cs.id} aria-labelledby={`${cs.id}-title`} data-enter={i === 0 ? '' : undefined}>
-					<div class="col case-head">
+				{sec.items.map((p) => (
+					<article class="case" id={p.id} aria-labelledby={`${p.id}-title`} data-enter={p.id === lead ? '' : undefined}>
+						<div class="col case-head">
 							<div class="case-title">
 								<div>
-									<h3 id={`${cs.id}-title`}>{cs.name}</h3>
-									<p class="kind">{cs.kind} · <span class="live">{cs.since}</span></p>
+									<h3 id={`${p.id}-title`}>{p.name}</h3>
+									<p class="kind">{p.kind} · <span class={p.statusTone}>{p.status}</span></p>
 								</div>
-								<button class="watch" type="button" data-watch={cs.id} aria-label={`Watch the ${cs.name} demo with sound`}>
-									<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
-									<span class="watch-label">Watch with sound</span>
-									<span class="mono runtime">0:22</span>
-								</button>
-							</div>
-					</div>
-					<div class="frame-wrap">
-						<button
-							class="frame"
-							type="button"
-							data-player={cs.id}
-							tabindex="-1"
-							data-src={cs.video}
-							data-poster={cs.poster}
-							data-title={cs.name}
-							data-repo={cs.repo}
-							aria-label={`Play the ${cs.name} demo with sound`}
-							style={`view-transition-name: frame-${cs.id}`}
-						>
-							<video
-								src={cs.video}
-								poster={cs.poster}
-								muted
-								loop
-								playsinline
-								preload={i === 0 ? 'auto' : 'none'}
-								aria-hidden="true"
-								tabindex="-1"
-							></video>
-						</button>
-					</div>
-
-					<div class="col case-body">
-						<p class="case-line">{cs.line}</p>
-
-						<dl class="facts">
-							{cs.facts.map((f) => (
-								<div>
-									<dt class="mono">{f.value}</dt>
-									<dd>{f.label}</dd>
-								</div>
-							))}
-						</dl>
-
-						<ul class="decisions">
-							{cs.decisions.map((d) => <li>{d}</li>)}
-						</ul>
-
-						<p class="stack"><span class="visually-hidden">Built with </span>{cs.stack.join(' · ')}</p>
-						<p class="read">
-							<a href={cs.repo}>
-								Read the case study
-								<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-							</a>
-						</p>
-					</div>
-				</article>
-			))}
-		</section>
-
-		<section id="games" class="work games" aria-labelledby="games-title">
-			<div class="col section-head">
-				<h2 id="games-title">Roblox games</h2>
-				<p>What I’m building on Roblox.</p>
-			</div>
-
-			{games.map((g) => (
-				<article class="case" id={g.id} aria-labelledby={`${g.id}-title`}>
-					<div class="col case-head">
-						<div class="case-title">
-							<div>
-								<h3 id={`${g.id}-title`}>{g.name}</h3>
-								<p class="kind">{g.kind} · <span class="testing">{g.status}</span></p>
+								{p.media.type === 'video' && (
+									<button class="watch" type="button" data-watch={p.id} aria-label={`Watch the ${p.name} demo with sound`}>
+										<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
+										<span class="watch-label">Watch with sound</span>
+										<span class="mono runtime">{p.media.runtime}</span>
+									</button>
+								)}
 							</div>
 						</div>
-					</div>
-					<div class="frame-wrap">
-						<figure class="still">
-							<img src={g.image} alt={g.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
-						</figure>
-					</div>
-					<div class="col case-body">
-						<p class="case-line">{g.line}</p>
-						<dl class="facts">
-							{g.facts.map((f) => (
-								<div>
-									<dt class="mono">{f.value}</dt>
-									<dd>{f.label}</dd>
-								</div>
-							))}
-						</dl>
-						<ul class="decisions">
-							{g.decisions.map((d) => <li>{d}</li>)}
-						</ul>
-						<p class="stack"><span class="visually-hidden">Built with </span>{g.stack.join(' · ')}</p>
-					</div>
-				</article>
-			))}
-		</section>
+
+						<div class="frame-wrap">
+							{p.media.type === 'video' && (
+								<button
+									class="frame"
+									type="button"
+									data-player={p.id}
+									tabindex="-1"
+									data-src={p.media.video}
+									data-poster={p.media.poster}
+									data-title={p.name}
+									data-repo={p.link?.href}
+									aria-label={`Play the ${p.name} demo with sound`}
+									style={`view-transition-name: frame-${p.id}`}
+								>
+									<video src={p.media.video} poster={p.media.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+								</button>
+							)}
+							{p.media.type === 'still' && (
+								<figure class="still">
+									<img src={p.media.image} alt={p.media.alt} width="1600" height="900" loading="lazy" decoding="async" />
+								</figure>
+							)}
+							{p.media.type === 'compare' && (
+								<>
+									<div class="compare" data-compare>
+										<img src={p.media.left.src} alt={p.media.alt} width="1920" height="1080" fetchpriority={p.id === lead ? 'high' : undefined} draggable="false" />
+										<img class="compare-right" src={p.media.right.src} alt="" width="1920" height="1080" draggable="false" />
+										<div class="compare-line" aria-hidden="true">
+											<span class="compare-grip">
+												<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M5 2 1 6l4 4M13 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+											</span>
+										</div>
+										<input
+											class="compare-input visually-hidden"
+											type="range"
+											min="0"
+											max="100"
+											step="1"
+											value="50"
+											aria-label={`Divider between the ${p.media.left.label} and the ${p.media.right.label}`}
+											aria-valuetext={`50% ${p.media.left.label}, 50% ${p.media.right.label}`}
+											data-left={p.media.left.label}
+											data-right={p.media.right.label}
+										/>
+									</div>
+									<p class="compare-legend" aria-hidden="true">
+										<span>{p.media.left.label}</span>
+										<span>{p.media.right.label}</span>
+									</p>
+								</>
+							)}
+						</div>
+
+						<div class="col case-body">
+							<p class="case-line">{p.line}</p>
+
+							<dl class="facts">
+								{p.facts.map((f) => (
+									<div>
+										<dt class="mono">{f.value}</dt>
+										<dd>{f.label}</dd>
+									</div>
+								))}
+							</dl>
+
+							<ul class="decisions">
+								{p.decisions.map((d) => <li>{d}</li>)}
+							</ul>
+
+							<p class="stack"><span class="visually-hidden">Built with </span>{p.stack.join(' · ')}</p>
+							{p.link && (
+								<p class="read">
+									<a href={p.link.href}>
+										{p.link.label}
+										<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+									</a>
+								</p>
+							)}
+						</div>
+					</article>
+				))}
+			</section>
+		))}
 
 		<section class="col block" id="experience" aria-labelledby="exp-title">
 			<h2 id="exp-title">Experience</h2>
@@ -374,6 +385,7 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 		margin-top: 6px;
 		color: var(--muted);
 		max-width: 56ch;
+		text-wrap: pretty;
 	}
 
 	.case { padding-bottom: 72px; scroll-margin-top: 24px; }
@@ -421,8 +433,14 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 	}
 	.frame:active { transform: scale(0.99); }
 	.case-body { padding-top: 20px; }
-	.games { padding-top: 8px; }
-	.still {
+	/* a new category opens with a hairline, like the secondary sections */
+	.work + .work .section-head {
+		padding-top: 44px;
+		border-top: 1px solid var(--line);
+	}
+	.still,
+	.compare {
+		position: relative;
 		margin: 0;
 		aspect-ratio: 16 / 9;
 		border-radius: 14px;
@@ -430,11 +448,87 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 		background: var(--frame);
 		box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
 	}
-	.still img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.still img,
+	.compare img { display: block; width: 100%; height: 100%; object-fit: cover; }
 	@media (prefers-color-scheme: dark) {
-		.still img { filter: brightness(0.9); }
+		.still img,
+		.compare img { filter: brightness(0.9); }
 	}
-	.testing { color: var(--muted); }
+	.muted { color: var(--muted); }
+
+	/* comparison frame: two renders of one scene, split by a divider the reader drags */
+	.compare {
+		cursor: ew-resize;
+		touch-action: pan-y;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-tap-highlight-color: transparent;
+		transition: box-shadow 240ms ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.compare:hover { box-shadow: 0 2px 4px rgba(17, 17, 16, 0.06), 0 18px 40px -12px rgba(17, 17, 16, 0.22), inset 0 0 0 1px var(--line); }
+	}
+	.compare::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+		pointer-events: none;
+	}
+	.compare img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+	.compare-right {
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 0 0 50%);
+	}
+	/* full-width layer, so translateX(%) is a share of the frame's width */
+	.compare-line {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		transform: translateX(50%);
+	}
+	.compare-line::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -0.5px;
+		width: 1px;
+		background: rgba(251, 251, 250, 0.72);
+	}
+	.compare-grip {
+		position: absolute;
+		left: 0;
+		top: 50%;
+		translate: -50% -50%;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 26px;
+		border-radius: 999px;
+		background: #fbfbfa;
+		color: #111110;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+		transition: scale 160ms var(--ease-out);
+	}
+	.compare[data-dragging] .compare-grip { scale: 1.08; }
+	/* a click or tap glides the divider over; dragging stays 1:1 with the pointer */
+	.compare[data-jump] .compare-right { transition: clip-path 200ms var(--ease-out); }
+	.compare[data-jump] .compare-line { transition: transform 200ms var(--ease-out); }
+	.compare:has(.compare-input:focus-visible) .compare-grip {
+		outline: 2px solid #c9d6ff;
+		outline-offset: 3px;
+	}
+	.compare-legend {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: 10px;
+		color: var(--faint);
+		font-size: 13px;
+	}
 	.case-title {
 		display: flex;
 		align-items: flex-end;
@@ -727,7 +821,7 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 	}
 	@media (prefers-reduced-motion: reduce) {
 		::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-		.frame, .btn, .watch, .read svg, .copy-label > span, .ctl, .controls { transition: none; }
+		.frame, .btn, .watch, .read svg, .copy-label > span, .ctl, .controls, .compare, .compare-grip, .compare-right, .compare-line { transition: none !important; }
 		.copy-label > span { filter: none !important; transform: none !important; }
 	}
 
@@ -741,7 +835,10 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 		.controls { left: 6px; right: 6px; bottom: 6px; }
 		.top nav a:not(.btn) { display: none; }
 		.case { padding-bottom: 56px; }
-		.frame, .still { border-radius: 10px; }
+		.frame, .still, .compare { border-radius: 10px; }
+		.compare-grip { width: 36px; height: 24px; }
+		.compare-legend { font-size: 12.5px; margin-top: 8px; }
+		.work + .work .section-head { padding-top: 32px; }
 		.case-title { gap: 12px; margin-bottom: 12px; }
 		.case-title h3 { font-size: 1.05rem; }
 		.case-title .kind { font-size: 13px; }
@@ -898,6 +995,79 @@ import { person, caseStudies, games, experience, skills, education } from '../da
 	});
 	dialog.addEventListener('click', (e) => {
 		if (e.target === dialog) close();
+	});
+
+	// Comparison frames: the divider follows the pointer 1:1 while dragging.
+	// A click (or a tap on touch) glides it to that spot. Vertical swipes on
+	// touch stay page scrolls (touch-action: pan-y); the hidden range input
+	// carries keyboard and screen reader control.
+	document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
+		const right = box.querySelector<HTMLElement>('.compare-right')!;
+		const line = box.querySelector<HTMLElement>('.compare-line')!;
+		const input = box.querySelector<HTMLInputElement>('.compare-input')!;
+		const { left: leftLabel, right: rightLabel } = input.dataset;
+
+		const set = (p: number) => {
+			p = Math.min(100, Math.max(0, p));
+			right.style.clipPath = `inset(0 0 0 ${p}%)`;
+			line.style.transform = `translateX(${p}%)`;
+			input.value = String(Math.round(p));
+			input.setAttribute('aria-valuetext', `${Math.round(p)}% ${leftLabel}, ${100 - Math.round(p)}% ${rightLabel}`);
+		};
+		const at = (e: PointerEvent) => {
+			const r = box.getBoundingClientRect();
+			return ((e.clientX - r.left) / r.width) * 100;
+		};
+		const glide = (p: number) => {
+			if (!reduce.matches) box.setAttribute('data-jump', '');
+			set(p);
+		};
+
+		let active: number | null = null; // first pointer wins; extra fingers are ignored
+		let startX = 0;
+		let dragging = false;
+		const begin = (e: PointerEvent) => {
+			dragging = true;
+			box.removeAttribute('data-jump');
+			box.setAttribute('data-dragging', '');
+			box.setPointerCapture(e.pointerId);
+		};
+
+		box.addEventListener('pointerdown', (e) => {
+			if (active !== null || e.button !== 0) return;
+			active = e.pointerId;
+			startX = e.clientX;
+			dragging = false;
+			if (e.pointerType === 'mouse') {
+				e.preventDefault(); // no text selection or image drag
+				input.focus({ preventScroll: true });
+				glide(at(e));
+			}
+		});
+		box.addEventListener('pointermove', (e) => {
+			if (e.pointerId !== active) return;
+			if (!dragging) {
+				if (Math.abs(e.clientX - startX) < 3) return;
+				begin(e);
+			}
+			set(at(e));
+		});
+		const end = (e: PointerEvent) => {
+			if (e.pointerId !== active) return;
+			if (e.type === 'pointerup' && !dragging && e.pointerType !== 'mouse') glide(at(e));
+			active = null;
+			dragging = false;
+			box.removeAttribute('data-dragging');
+		};
+		box.addEventListener('pointerup', end);
+		box.addEventListener('pointercancel', end);
+		box.addEventListener('transitionend', (e) => {
+			if (e.target === line) box.removeAttribute('data-jump');
+		});
+		input.addEventListener('input', () => {
+			box.removeAttribute('data-jump');
+			set(Number(input.value));
+		});
 	});
 
 	// Copy email, with a quiet morph between the two labels.

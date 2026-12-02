@@ -134,6 +134,16 @@ components:
     textColor: "{colors.ground}"
     rounded: "{rounded.sm}"
     size: "28px"
+  compare-frame:
+    backgroundColor: "{colors.frame}"
+    rounded: "{rounded.frame}"
+    width: "{spacing.wide}"
+  compare-grip:
+    backgroundColor: "#fbfbfa"
+    textColor: "#111110"
+    rounded: "{rounded.pill}"
+    width: "40px"
+    height: "26px"
 ---
 
 # Design System: Victor Curran
@@ -142,7 +152,7 @@ components:
 
 **Creative North Star: "The Quiet Showreel"**
 
-A narrow column of ink on warm near-white, where the only large, lit objects are the demo videos of shipped systems. Type does the structuring; hairlines do the separating; the footage does the persuading. Everything else steps back in a gray scale so the work and its numbers read first.
+A narrow column of ink on warm near-white, where the only large, lit objects are the work itself: demo videos of shipped systems and renders from the tools. Type does the structuring; hairlines do the separating; the footage does the persuading. Everything else steps back in a gray scale so the work and its numbers read first.
 
 Density is low and deliberate: one 640px reading column, with media frames stepping out to 960px so each case study's demo is the widest thing on the page. There are no cards, no tinted panels, no badges. Color is semantic, never decorative: blue means "this goes somewhere," green means "this is live." Dark mode follows the system setting and keeps every role, not just inverted values.
 
@@ -164,7 +174,7 @@ A near-monochrome warm-gray palette with two strictly semantic accents.
 - **Signal Blue** (link-blue; link-blue-dark in dark mode): the color of destinations and focus. Used for the "Read the case study" links, the focus-visible ring, and (at 14 to 18% alpha, link-blue-soft) text selection. Its underline is the same blue mixed to 35% opacity.
 
 ### Secondary
-- **Production Green** (live-green; live-green-dark in dark mode): semantic status only. The 7px availability dot and the "In production" / "Live" status text in each case study's kind line.
+- **Production Green** (live-green; live-green-dark in dark mode): semantic status only. The 7px availability dot and the "In production" / "Live" status text in an entry's kind line. Statuses that are not live ("Public on GitHub", "In closed testing") stay Graphite.
 
 ### Neutral
 - **Warm Paper** (ground / ground-dark): page background, and the text color inside ink-filled buttons. Also the browser theme-color.
@@ -214,7 +224,9 @@ A single centered column, `min(640px, 100% - 2 * 20px)`, holds all text. Media f
 
 Vertical rhythm: header 28px from the top; intro padded fluidly (clamp 56px to 96px above, 52px below); 28px under section heads; 14px between a case title row and its frame; 20px from frame to case body; 72px between case studies; 44px block padding for secondary sections, each opened by a hairline top border; 56px above the contact section. Inside content, gaps step 4 / 8 / 14 / 18 / 22px.
 
-Rows (experience, projects, education) are a 22px-gap grid; each head is a baseline-aligned flex row with the title left and a mono date right, wrapping on narrow widths. Skills use a two-column definition grid (136px label column) that stacks below 520px.
+Work is grouped by context into two sections, in this order: **Independent projects** (built on my own) and **Production work** (systems run for an employer). Each opens with a section head (title plus one Graphite line); the second category's head carries a Hairline top border with 44px above the title (32px on phones), so a change of category reads louder than a change of entry (72px). Entries never carry a per-entry category label.
+
+Rows (experience, education) are a 22px-gap grid; each head is a baseline-aligned flex row with the title left and a mono date right, wrapping on narrow widths. Skills use a two-column definition grid (136px label column) that stacks below 520px.
 
 At 560px and below: header and intro tighten (18px top, 28px/26px intro padding), section descriptions and secondary nav links hide (Email stays), the Watch label collapses to icon plus runtime, frames take a 10px radius, and case spacing drops to 56px.
 
@@ -228,7 +240,7 @@ The page is flat. Depth exists only on the media frames, because footage is the 
 - **Inset rings** (`inset 0 0 0 1px` hairline): the border language for ghost buttons, Watch pills and kbd. Rings, not borders.
 
 ### Named Rules
-**The Only Lifted Thing Rule.** Soft ambient shadow belongs to media frames alone. Buttons, rows, sections and text never cast shadows; they separate with hairlines.
+**The Only Lifted Thing Rule.** Soft ambient shadow belongs to media frames alone, plus the small controls drawn on footage (the scrubber thumb and the compare grip, `0 1px 3px rgba(0,0,0,0.4)`). Buttons, rows, sections and text never cast shadows; they separate with hairlines.
 
 **The Dimmed Footage Rule.** In dark mode, inline previews sit at 86% brightness and come to full brightness on hover or focus, so video never glares off a dark page.
 
@@ -252,14 +264,17 @@ The play affordance for each case study, set in the title row above the frame, r
 ### Media frame
 A 16:9 button wrapping a muted, looping, inline preview that plays only while 35% on screen and never under reduced motion. Frame Gray fill, 14px radius, rest shadow plus inset hairline, `zoom-in` cursor, press scale(0.99). Carries a unique view-transition name so it can morph into the player.
 
+### Comparison frame
+Two renders of one scene in a 16:9 frame, split by a divider the reader drags; used where the point is that two outputs match (Parity: its Python reference renderer against its generated GPU shader). The right image is clipped with `clip-path: inset(0 0 0 X%)`; the divider is a 1px Warm Paper line at 72% opacity carrying a 40×26px Warm Paper pill grip with ink chevrons (36×24px on phones), on a full-width layer moved by `translateX(X%)` so no layout runs while dragging. Behavior: pointer drag tracks 1:1 under pointer capture (never eased); a click, or a tap on touch, glides the divider there over 200ms on the ease-out; only the first pointer counts; `touch-action: pan-y` leaves vertical swipes to the page; the grip grows to 1.08 while dragging. A visually hidden range input carries keyboard (arrows, Home/End) and screen reader control and speaks the split; its focus shows on the grip as a 2px pale-blue (player-link) ring, since Signal Blue fails on the dark frame. The two labels sit outside the frame, under its left and right edges, in Pencil at 13px. Rest and hover shadows, radius and dark-mode dimming (90%) match the still frame. Rasters come from the project itself and are reproducible: `scripts/render-parity-compare.py`.
+
 ### Case entry (signature)
-Title row (Title-style name, kind line with green status, Watch pill) on the 640px column; frame at 960px; then body back on the column: one-sentence case line, a facts list (mono metric value plus Graphite label, wrapping inline with 36px gaps), a decisions list with hairline dashes, a Pencil stack line joined by middots, and a Signal Blue "Read the case study" link whose arrow nudges 2px up-right on hover.
+Title row (Title-style name, kind line with status, Watch pill for videos) on the 640px column; frame at 960px; then body back on the column: one-sentence case line, a facts list (mono metric value plus Graphite label, wrapping inline with 36px gaps), a decisions list with hairline dashes, a Pencil stack line joined by middots, and a Signal Blue "Read the case study" link whose arrow nudges 2px up-right on hover.
 
 ### Rows
 Plain ordered lists separated by spacing, not rules: baseline title row with a mono date right, Graphite text beneath, optional Pencil stack line. Org names inside titles drop to Graphite at weight 450.
 
 ### Navigation
-Text name mark at 560 weight on the left; Work and Experience as Graphite links that go Ink on hover (no underline), then the primary Email pill. On phones only the mark and Email remain. A skip link appears top-left on focus as an ink chip.
+Text name mark at 560 weight on the left; Projects, Production work and Experience as Graphite links that go Ink on hover (no underline), then the primary Email pill. On phones only the mark and Email remain. A skip link appears top-left on focus as an ink chip.
 
 ### Contact
 Headline, one line of Graphite text, then the large primary pill (the address itself) beside the ghost Copy email button. Copying morphs the label: the idle text blurs out upward (4px blur, 4px travel) while "Copied" resolves in from below over 200ms, announced through a polite status region, and reverts after 1.6s.
@@ -270,9 +285,9 @@ A modal dialog at up to 1280px over a 97% black, blurred backdrop. The video sit
 ### Motion vocabulary
 - **Ease-out** `cubic-bezier(0.23, 1, 0.32, 1)`: all interface feedback (presses, arrow nudge, entrance, copy morph).
 - **Ease-in-out** `cubic-bezier(0.77, 0, 0.175, 1)`: the frame-to-player morph only.
-- **Durations:** 160ms presses, hovers and link underlines; 200ms copy morph and control fade; 240ms frame hover; 520ms entrance; 380ms morph.
-- **Entrance:** once on load, header, intro lines, the work heading and the first case fade up 8px from a 4px blur, staggered 60ms.
-- **Reduced motion:** the entrance, morph, fallback animation, all transitions and the copy blur are removed; previews do not autoplay.
+- **Durations:** 160ms presses, hovers, link underlines and the compare grip; 200ms copy morph, control fade and compare glide; 240ms frame hover; 520ms entrance; 380ms morph. Direct manipulation (dragging the divider or the scrubber) is 1:1 and never eased.
+- **Entrance:** once on load, header, intro lines, the first category heading and the first entry fade up 8px from a 4px blur, staggered 60ms.
+- **Reduced motion:** the entrance, morph, fallback animation, compare glide, all transitions and the copy blur are removed; previews do not autoplay.
 
 ## Do's and Don'ts
 
@@ -284,7 +299,8 @@ A modal dialog at up to 1280px over a 97% black, blurred backdrop. The video sit
 - **Do** make every inline action a pill: ink-filled for the one primary action, hairline-ringed for the rest.
 - **Do** gate hover effects behind `(hover: hover) and (pointer: fine)` and give pressable controls a scale press (0.97; 0.99 for frames; 0.94 for player controls).
 - **Do** keep interface feedback under 300ms on the custom ease-out, and remove motion entirely under reduced motion.
-- **Do** keep titles, labels and play affordances outside the inline frames; the player's auto-hiding controls are the one overlay allowed on footage.
+- **Do** keep titles, labels and play affordances outside the inline frames; the player's auto-hiding controls and the compare divider are the only overlays allowed on media.
+- **Do** group work by context (Independent projects, then Production work) and keep an employer's name to the facts: Experience rows and plain copy, never section titles or identity.
 
 ### Don't:
 - **Don't** put content in cards, tinted panels or bordered boxes; the media frame is the only box.

@@ -20,20 +20,25 @@ Victor's portfolio. Success is a recruiter understanding, quickly, that Victor d
 
 ## Positioning
 
-The work is real and in production at a real business (Settlemyre Nursery, a family-owned garden center), not class projects: a shared texting inbox used by 9 staff, an accounting pipeline posting hundreds of bills a month to QuickBooks, and a headless retail + wholesale storefront that passes Core Web Vitals. Each has a written case study and a 22-second demo video.
+Two kinds of real work, grouped by context on the page (user decision, 2026-12-02):
+
+- **Independent projects**, built on Victor's own: Parity, a Maya and Blender → USD → Unreal pipeline whose viewport matches the game (public repo, leads the page), and Pressure Crew, a co-op Roblox game in closed testing.
+- **Production work** at a real business (Settlemyre Nursery, a family-owned garden center), as its sole engineer: a shared texting inbox used by 9 staff, an accounting pipeline posting hundreds of bills a month to QuickBooks, and a headless retail + wholesale storefront that passes Core Web Vitals. Each has a written case study and a 22-second demo video.
+
+Headline (user-approved 2026-12-02): "Software engineer and CS student building apps, tools and games end to end." Role: Software engineer.
 
 ## Operating Context
 
 - Visitors skim on laptops and phones between other candidates.
 - Case studies live in public GitHub repos; the portfolio links out to them.
-- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for all three case studies.
+- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for the three production case studies. Parity has no video; its frame compares two real renders from Parity itself.
 
 ## Capabilities and Constraints
 
 - Static site on GitHub Pages; no server, no forms backend.
 - Contact by email (curranvs@appstate.edu), LinkedIn, GitHub. **No phone number** on the public page (user decision).
 - Education: B.S. Computer Science + Data Science Certificate, Appalachian State University, graduating **Dec 2027** (user confirmed); earlier coursework at Southern New Hampshire University (Jan 2022 – Dec 2024).
-- Projects shown: the three case studies plus Victor's Roblox game Pressure Crew (in closed testing, no public link yet; private repo). Older side projects (Jade-Trade, PrimescapeNC, the local AI phone agent) were removed at the user's request (2026-11-13). Digital Labs 365 stays under Experience.
+- Projects shown: Independent projects (Parity, then Pressure Crew; Pressure Crew's repo is private, no public link yet), then Production work (the three case studies). Older side projects (Jade-Trade, PrimescapeNC, the local AI phone agent) were removed at the user's request (2026-11-13). Digital Labs 365 stays under Experience.
 
 ## Brand Commitments
 
@@ -43,6 +48,7 @@ The work is real and in production at a real business (Settlemyre Nursery, a fam
 
 ## Evidence on Hand
 
+- Parity (independent, public repo github.com/sn-Victor/parity-pipeline): claims come from README.md and docs/DESIGN.md on its origin/main only, not from unmerged branches. Stated there: 38 validation rules run with the same code in Maya, Blender, Unreal and CI; the generated GLSL matches the NumPy reference within 1/255 across the nine library materials; `parity match` proves Maya and Blender exports give Unreal the same actors, materials, game data, lighting and camera; packages run in Maya 2027 and Unreal Engine 5.8 (by hand) and Blender 4.5 and 5.3 (automated). Comparison renders: scripts/render-parity-compare.py (measured 1/255 on 2026-12-02).
 - Case studies (public repos):
   - Team Messaging Platform — github.com/sn-Victor/team-messaging-platform-case-study (video: media/messenger-demo.mp4)
   - Accounting Automation Pipeline — github.com/sn-Victor/accounting-automation-case-study (video: media/pipeline-demo.mp4)
