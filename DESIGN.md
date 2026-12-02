@@ -220,15 +220,17 @@ Both faces are self-hosted via fontsource. Body text sets stylistic alternates s
 
 ## Layout
 
-A single centered column, `min(640px, 100% - 2 * 20px)`, holds all text. Media frames use the same centering at `min(960px, 100% - 40px)`, so on wide screens footage steps out of the text column symmetrically and on phones both collapse to the 20px gutter.
+A single centered column, `min(640px, 100% - 2 * 20px)`, holds all text. Media frames, and the overview of all projects, use the same centering at `min(960px, 100% - 40px)`, so on wide screens they step out of the text column symmetrically and on phones both collapse to the 20px gutter.
 
-Vertical rhythm: header 28px from the top; intro padded fluidly (clamp 56px to 96px above, 52px below); 28px under section heads; 14px between a case title row and its frame; 20px from frame to case body; 72px between case studies; 44px block padding for secondary sections, each opened by a hairline top border; 56px above the contact section. Inside content, gaps step 4 / 8 / 14 / 18 / 22px.
+Page order, built for a recruiter's skim: sticky header, intro, **overview** (every project, both categories, in the first screen down to an ~800px-tall laptop viewport), then the full entries by category, then Experience, Skills, Education and Contact.
+
+Vertical rhythm: sticky header 16px block padding; intro padded fluidly (clamp 48px to 96px above, 44px below); 72px below the overview; 28px under section heads; 14px between a case title row and its frame; 20px from frame to case body; 72px between case studies; 44px block padding for secondary sections, each opened by a hairline top border; 56px above the contact section. Inside content, gaps step 4 / 8 / 14 / 18 / 22px.
 
 Work is grouped by context into two sections, in this order: **Independent projects** (built on my own) and **Production work** (systems run for an employer). Each opens with a section head (title plus one Graphite line); the second category's head carries a Hairline top border with 44px above the title (32px on phones), so a change of category reads louder than a change of entry (72px). Entries never carry a per-entry category label.
 
 Rows (experience, education) are a 22px-gap grid; each head is a baseline-aligned flex row with the title left and a mono date right, wrapping on narrow widths. Skills use a two-column definition grid (136px label column) that stacks below 520px.
 
-At 560px and below: header and intro tighten (18px top, 28px/26px intro padding), section descriptions and secondary nav links hide (Email stays), the Watch label collapses to icon plus runtime, frames take a 10px radius, and case spacing drops to 56px.
+At 880px and below the overview stacks into one column on the 640px column. At 700px and below the Skills and Education nav links hide. At 560px and below: header and intro tighten (12px header padding, 28px/26px intro padding), overview thumbnails drop to 104px, section descriptions and all nav links hide (Email stays), the Watch label collapses to icon plus runtime, frames take a 10px radius, and case spacing drops to 56px.
 
 ## Elevation & Depth
 
@@ -274,7 +276,10 @@ Title row (Title-style name, kind line with status, Watch pill for videos) on th
 Plain ordered lists separated by spacing, not rules: baseline title row with a mono date right, Graphite text beneath, optional Pencil stack line. Org names inside titles drop to Graphite at weight 450.
 
 ### Navigation
-Text name mark at 560 weight on the left; Projects, Production work and Experience as Graphite links that go Ink on hover (no underline), then the primary Email pill. On phones only the mark and Email remain. A skip link appears top-left on focus as an ink chip.
+A sticky header on a solid Warm Paper bar: text name mark at 560 weight on the left; Projects, Production, Experience, Skills and Education as Graphite links that go Ink on hover (no underline), then the primary Email pill. The bar gains a Hairline bottom border once the page scrolls under it (200ms). The section being read is marked `aria-current` and set in Ink: the last section whose top has passed 35% of the viewport, the last section at the bottom of the page, and a clicked link stays marked until the reader scrolls away. Anchor targets carry `scroll-margin-top: 84px` so they land below the bar. On phones only the mark and Email remain. A skip link appears top-left on focus as an ink chip, above the bar.
+
+### Overview
+The page's table of contents, directly under the intro: two columns at 960px (Independent projects, Production work), each a plain title over a list of rows separated by Hairlines (no cards, no boxes). A row is one link: a 128px 16:9 thumbnail (6px radius, inset hairline, dimmed to 90% in dark mode, no shadow), then the name (15px, 560), the kind line in Graphite and the status on its own line (Production Green only when live). Thumbnail plus gap is exactly 160px, so names align with the 640px column's left edge on wide screens. Hover underlines the name (fine pointers only); press scales the thumbnail to 0.97. Thumbnails come from `scripts/make-thumbs.py`.
 
 ### Contact
 Headline, one line of Graphite text, then the large primary pill (the address itself) beside the ghost Copy email button. Copying morphs the label: the idle text blurs out upward (4px blur, 4px travel) while "Copied" resolves in from below over 200ms, announced through a polite status region, and reverts after 1.6s.
@@ -286,13 +291,14 @@ A modal dialog at up to 1280px over a 97% black, blurred backdrop. The video sit
 - **Ease-out** `cubic-bezier(0.23, 1, 0.32, 1)`: all interface feedback (presses, arrow nudge, entrance, copy morph).
 - **Ease-in-out** `cubic-bezier(0.77, 0, 0.175, 1)`: the frame-to-player morph only.
 - **Durations:** 160ms presses, hovers, link underlines and the compare grip; 200ms copy morph, control fade and compare glide; 240ms frame hover; 520ms entrance; 380ms morph. Direct manipulation (dragging the divider or the scrubber) is 1:1 and never eased.
-- **Entrance:** once on load, header, intro lines, the first category heading and the first entry fade up 8px from a 4px blur, staggered 60ms.
+- **Entrance:** once on load, header, intro lines and the overview fade up 8px from a 4px blur, staggered 60ms.
 - **Reduced motion:** the entrance, morph, fallback animation, compare glide, all transitions and the copy blur are removed; previews do not autoplay.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all text on the 640px column and let only 16:9 media frames step out to 960px.
+- **Do** keep all text on the 640px column and let only 16:9 media frames and the overview step out to 960px.
+- **Do** keep every project reachable from the first screen: the overview lists them all, and the sticky header reaches every section.
 - **Do** separate sections with a single 1px Hairline top border and spacing (44px block padding).
 - **Do** use Signal Blue only for links, focus and selection, and Production Green only for live status.
 - **Do** set dates, runtimes and metrics in Geist Mono with tabular figures, and nothing else.

@@ -38,6 +38,8 @@ export type Project = {
 	decisions: string[];
 	stack: string[];
 	media: Media;
+	// 16:9 thumbnail for the overview at the top (scripts/make-thumbs.py)
+	thumb: string;
 	link?: { href: string; label: string };
 };
 
@@ -62,6 +64,7 @@ export const independent: Project[] = [
 		stack: ['Python', 'OpenUSD', 'HLSL and GLSL', 'NumPy', 'Maya', 'Blender', 'Unreal Engine'],
 		// Both renders come from Parity itself (scripts/render-parity-compare.py):
 		// its NumPy reference renderer, and its generated GLSL run on the GPU.
+		thumb: '/media/thumbs/parity.webp',
 		media: {
 			type: 'compare',
 			left: { src: '/media/parity-reference.webp', label: 'Python reference renderer' },
@@ -87,6 +90,7 @@ export const independent: Project[] = [
 			'Weekly updates built in: a featured job, a Weekly Mega Job, and a Crew Season pass.',
 		],
 		stack: ['Luau', 'Rojo', 'Wally', 'Lune', 'Roblox Open Cloud'],
+		thumb: '/media/thumbs/pressure-crew.webp',
 		media: {
 			type: 'still',
 			image: '/media/pressure-crew.jpg',
@@ -114,6 +118,7 @@ export const production: Project[] = [
 			'Rebuilt a barely working web app into web, iOS and Android without breaking anyone’s sign-in.',
 		],
 		stack: ['Next.js', 'React Native', 'Bun', 'tRPC', 'Twilio', 'SQL Server'],
+		thumb: '/media/thumbs/messenger.webp',
 		media: { type: 'video', video: '/media/messenger-demo.mp4', poster: '/media/messenger-poster.jpg', runtime: '0:22' },
 		link: { href: 'https://github.com/sn-Victor/team-messaging-platform-case-study', label: 'Read the case study' },
 	},
@@ -134,6 +139,7 @@ export const production: Project[] = [
 			'A native menu-bar app turns every terminal command into a plain button for the bookkeeper.',
 		],
 		stack: ['Python', 'Claude API', 'QuickBooks API', 'SwiftUI', 'GitHub Actions'],
+		thumb: '/media/thumbs/pipeline.webp',
 		media: { type: 'video', video: '/media/pipeline-demo.mp4', poster: '/media/pipeline-poster.jpg', runtime: '0:22' },
 		link: { href: 'https://github.com/sn-Victor/accounting-automation-case-study', label: 'Read the case study' },
 	},
@@ -154,6 +160,7 @@ export const production: Project[] = [
 			'Around 200 legacy URLs redirect, so no old link breaks.',
 		],
 		stack: ['React', 'TypeScript', 'Shopify', 'AWS Amplify', 'Puppeteer'],
+		thumb: '/media/thumbs/storefront.webp',
 		media: { type: 'video', video: '/media/website-demo.mp4', poster: '/media/website-poster.jpg', runtime: '0:22' },
 		link: { href: 'https://github.com/sn-Victor/headless-storefront-case-study', label: 'Read the case study' },
 	},
