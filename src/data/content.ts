@@ -134,11 +134,11 @@ export const production: Project[] = [
 			{ value: '50', label: 'versioned builds shipped' },
 		],
 		decisions: [
-			'Two independent readers, Claude and a rule-based parser, must agree to the cent before anything posts.',
+			'Two independent readers, an LLM and a rule-based parser, must agree to the cent before anything posts.',
 			'A strict file-name convention is the backbone every other part of the system reads.',
 			'A native menu-bar app turns every terminal command into a plain button for the bookkeeper.',
 		],
-		stack: ['Python', 'Claude API', 'QuickBooks API', 'SwiftUI', 'GitHub Actions'],
+		stack: ['Python', 'LLM API', 'QuickBooks API', 'SwiftUI', 'GitHub Actions'],
 		thumb: '/media/thumbs/pipeline.webp',
 		media: { type: 'video', video: '/media/pipeline-demo.mp4', poster: '/media/pipeline-poster.jpg', runtime: '0:22' },
 		link: { href: 'https://github.com/sn-Victor/accounting-automation-case-study', label: 'Read the case study' },
