@@ -101,11 +101,21 @@ const navLinks = [
 									<h3 id={`${p.id}-title`}>{p.name}</h3>
 									<p class="kind">{p.kind} · <span class={p.statusTone}>{p.status}</span></p>
 								</div>
-								{p.media.type === 'video' && (
-									<button class="watch" type="button" data-watch={p.id} aria-label={`Watch the ${p.name} demo with sound`}>
+								{(p.media.type === 'video' || p.film) && (
+									<button
+										class="watch"
+										type="button"
+										data-watch={p.id}
+										data-src={p.film?.video}
+										data-poster={p.film?.poster}
+										data-title={p.name}
+										data-repo={p.link?.href}
+										data-read={p.link?.label}
+										aria-label={`Watch the ${p.name} ${p.media.type === 'video' ? 'demo' : 'video'} with sound`}
+									>
 										<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
 										<span class="watch-label">Watch with sound</span>
-										<span class="mono runtime">{p.media.runtime}</span>
+										<span class="mono runtime">{p.media.type === 'video' ? p.media.runtime : p.film?.runtime}</span>
 									</button>
 								)}
 							</div>
@@ -122,6 +132,7 @@ const navLinks = [
 									data-poster={p.media.poster}
 									data-title={p.name}
 									data-repo={p.link?.href}
+									data-read={p.link?.label}
 									aria-label={`Play the ${p.name} demo with sound`}
 									style={`view-transition-name: frame-${p.id}`}
 								>
@@ -135,7 +146,12 @@ const navLinks = [
 							)}
 							{p.media.type === 'compare' && (
 								<>
-									<div class="compare" data-compare>
+									<div
+										class="compare"
+										data-compare
+										data-film={p.film ? p.id : undefined}
+										style={p.film ? `view-transition-name: frame-${p.id}` : undefined}
+									>
 										<img src={p.media.left.src} alt={p.media.alt} width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
 										<img class="compare-right" src={p.media.right.src} alt="" width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
 										<div class="compare-line" aria-hidden="true">
@@ -1067,35 +1083,44 @@ const navLinks = [
 		wake();
 	});
 
+	// `from` is the element the player grows out of; `d` carries the video and labels.
+	const open = async (from: HTMLElement, d: DOMStringMap, at: number) => {
+		opener = from;
+		const name = from.style.viewTransitionName;
+		big.muted = false;
+		big.src = d.src!;
+		big.poster = d.poster!;
+		ptitle.textContent = d.title ?? '';
+		pread.href = d.repo ?? '#';
+		pread.textContent = d.read ?? 'Read the case study';
+		dialog.setAttribute('aria-label', `${d.title ?? 'Project'} video`);
+		await ready(big, at); // the new snapshot shows the same frame, not black
+		await swap(() => {
+			from.style.viewTransitionName = 'none';
+			frameEl.style.viewTransitionName = name;
+			dialog.showModal();
+		});
+		big.play().catch(() => { big.muted = true; big.play().catch(() => {}); });
+		wake();
+	};
+
 	document.querySelectorAll<HTMLButtonElement>('[data-watch]').forEach((w) =>
 		w.addEventListener('click', () => {
-			const frame = document.querySelector<HTMLButtonElement>(`[data-player="${w.dataset.watch}"]`);
-			if (!frame) return;
-			frame.click();
+			const id = w.dataset.watch;
+			const frame = document.querySelector<HTMLButtonElement>(`[data-player="${id}"]`);
+			// a project whose frame shows something else opens its video from that frame, at the start
+			const still = document.querySelector<HTMLElement>(`[data-film="${id}"]`);
+			if (frame) frame.click();
+			else if (still) open(still, w.dataset, 0);
+			else return;
 			returnTo = w;
 		}),
 	);
 
 	document.querySelectorAll<HTMLButtonElement>('[data-player]').forEach((btn) => {
-		btn.addEventListener('click', async () => {
-			opener = btn;
+		btn.addEventListener('click', () => {
 			returnTo = btn;
-			const preview = btn.querySelector('video')!;
-			const name = btn.style.viewTransitionName;
-			const at = preview.currentTime || 0;
-			big.muted = false;
-			big.src = btn.dataset.src!;
-			big.poster = btn.dataset.poster!;
-			ptitle.textContent = btn.dataset.title ?? '';
-			pread.href = btn.dataset.repo ?? '#';
-			await ready(big, at); // the new snapshot shows the same frame, not black
-			await swap(() => {
-				btn.style.viewTransitionName = 'none';
-				frameEl.style.viewTransitionName = name;
-				dialog.showModal();
-			});
-			big.play().catch(() => { big.muted = true; big.play().catch(() => {}); });
-			wake();
+			open(btn, btn.dataset, btn.querySelector('video')!.currentTime || 0);
 		});
 	});
 

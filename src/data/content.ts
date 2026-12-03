@@ -38,6 +38,8 @@ export type Project = {
 	decisions: string[];
 	stack: string[];
 	media: Media;
+	// A video for the full-screen player when the frame shows something else.
+	film?: { video: string; poster: string; runtime: string };
 	// 16:9 thumbnail for the overview at the top (scripts/make-thumbs.py)
 	thumb: string;
 	link?: { href: string; label: string };
@@ -71,6 +73,9 @@ export const independent: Project[] = [
 			right: { src: '/media/parity-gpu.webp', label: 'GPU shader' },
 			alt: 'Nine material balls, six physically based and three stylized, from Parity’s material library. Left of the divider is Parity’s Python reference renderer; right of it is the generated shader running on the GPU. They differ by at most 1/255.',
 		},
+		// Made from Parity's own output: both renderers, a real `parity match`
+		// run, and its HTML validation report.
+		film: { video: '/media/parity-video.mp4', poster: '/media/parity-poster.jpg', runtime: '0:21' },
 		link: { href: 'https://github.com/sn-Victor/parity-pipeline', label: 'Read the write-up' },
 	},
 	{
