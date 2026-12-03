@@ -101,21 +101,11 @@ const navLinks = [
 									<h3 id={`${p.id}-title`}>{p.name}</h3>
 									<p class="kind">{p.kind} · <span class={p.statusTone}>{p.status}</span></p>
 								</div>
-								{(p.media.type === 'video' || p.film) && (
-									<button
-										class="watch"
-										type="button"
-										data-watch={p.id}
-										data-src={p.film?.video}
-										data-poster={p.film?.poster}
-										data-title={p.name}
-										data-repo={p.link?.href}
-										data-read={p.link?.label}
-										aria-label={`Watch the ${p.name} ${p.media.type === 'video' ? 'demo' : 'video'} with sound`}
-									>
+								{p.media.type === 'video' && (
+									<button class="watch" type="button" data-watch={p.id} aria-label={`Watch the ${p.name} video with sound`}>
 										<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
 										<span class="watch-label">Watch with sound</span>
-										<span class="mono runtime">{p.media.type === 'video' ? p.media.runtime : p.film?.runtime}</span>
+										<span class="mono runtime">{p.media.runtime}</span>
 									</button>
 								)}
 							</div>
@@ -133,7 +123,7 @@ const navLinks = [
 									data-title={p.name}
 									data-repo={p.link?.href}
 									data-read={p.link?.label}
-									aria-label={`Play the ${p.name} demo with sound`}
+									aria-label={`Play the ${p.name} video with sound`}
 									style={`view-transition-name: frame-${p.id}`}
 								>
 									<video src={p.media.video} poster={p.media.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -146,12 +136,7 @@ const navLinks = [
 							)}
 							{p.media.type === 'compare' && (
 								<>
-									<div
-										class="compare"
-										data-compare
-										data-film={p.film ? p.id : undefined}
-										style={p.film ? `view-transition-name: frame-${p.id}` : undefined}
-									>
+									<div class="compare" data-compare>
 										<img src={p.media.left.src} alt={p.media.alt} width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
 										<img class="compare-right" src={p.media.right.src} alt="" width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
 										<div class="compare-line" aria-hidden="true">
@@ -996,15 +981,18 @@ const navLinks = [
 
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-	// Inline previews: muted, only while on screen, never under reduced motion.
+	// Inline previews are always muted; sound only comes with a click, in the player.
+	// With a mouse they play while hovered. Touch screens can't hover, so there they
+	// play while on screen. Never under reduced motion.
+	const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 	const previews = [...document.querySelectorAll<HTMLVideoElement>('.frame video')];
 	const io = new IntersectionObserver(
 		(entries) => {
 			for (const e of entries) {
 				const v = e.target as HTMLVideoElement;
 				if (e.isIntersecting && !reduce.matches) {
-					if (v.preload === 'none') v.preload = 'auto';
-					v.play().catch(() => {});
+					if (v.preload === 'none') v.preload = 'auto'; // loaded before the pointer arrives
+					if (!canHover.matches) v.play().catch(() => {});
 				} else {
 					v.pause();
 				}
@@ -1012,7 +1000,18 @@ const navLinks = [
 		},
 		{ threshold: 0.35 },
 	);
-	previews.forEach((v) => io.observe(v));
+	previews.forEach((v) => {
+		io.observe(v);
+		const frame = v.closest<HTMLElement>('.frame')!;
+		frame.addEventListener('pointerenter', (e) => {
+			if (e.pointerType === 'touch' || reduce.matches || dialog.open) return;
+			v.preload = 'auto';
+			v.play().catch(() => {});
+		});
+		frame.addEventListener('pointerleave', (e) => {
+			if (e.pointerType !== 'touch') v.pause();
+		});
+	});
 
 	// Full-screen player that grows out of the frame it was opened from.
 	const dialog = document.querySelector<HTMLDialogElement>('dialog.player')!;
@@ -1106,13 +1105,9 @@ const navLinks = [
 
 	document.querySelectorAll<HTMLButtonElement>('[data-watch]').forEach((w) =>
 		w.addEventListener('click', () => {
-			const id = w.dataset.watch;
-			const frame = document.querySelector<HTMLButtonElement>(`[data-player="${id}"]`);
-			// a project whose frame shows something else opens its video from that frame, at the start
-			const still = document.querySelector<HTMLElement>(`[data-film="${id}"]`);
-			if (frame) frame.click();
-			else if (still) open(still, w.dataset, 0);
-			else return;
+			const frame = document.querySelector<HTMLButtonElement>(`[data-player="${w.dataset.watch}"]`);
+			if (!frame) return;
+			frame.click();
 			returnTo = w;
 		}),
 	);
