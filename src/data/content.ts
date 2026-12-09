@@ -54,20 +54,21 @@ export const independent: Project[] = [
 		line: 'A pipeline that moves meaning, not just geometry, from Maya and Blender into Unreal: a material looks the same in the viewport as in the game, and game data arrives as real Unreal data.',
 		facts: [
 			{ value: '1/255', label: 'largest GPU vs. reference difference' },
-			{ value: '38', label: 'validation rules, same code in every app' },
+			{ value: '39', label: 'validation rules, same code in every app' },
 		],
 		decisions: [
 			'One shading library is generated for Maya, Blender, Unreal and a Python reference renderer, and CI fails if the GPU output drifts from the reference.',
 			'“1:1” is defined as what Unreal receives, and a match command proves a Maya export and a Blender export give it identical actors, materials, game data, lighting and camera.',
 			'Unit and axis changes are baked into the geometry instead of wrapped in a root transform, so collision, physics and Blueprint scale come out right in the engine.',
 		],
-		stack: ['Python', 'OpenUSD', 'HLSL and GLSL', 'NumPy', 'Maya', 'Blender', 'Unreal Engine'],
+		stack: ['Python', 'OpenUSD', 'C++ and Slate', 'HLSL and GLSL', 'PySide6', 'Maya', 'Blender', 'Unreal Engine'],
 		// The thumbnail is cropped from Parity's own reference render
 		// (scripts/render-parity-compare.py, then scripts/make-thumbs.py).
 		thumb: '/media/thumbs/parity.webp',
-		// Made from Parity's own output: both renderers, a real `parity match`
-		// run, and its HTML validation report.
-		media: { type: 'video', video: '/media/parity-video.mp4', poster: '/media/parity-poster.jpg', runtime: '0:21' },
+		// A reel made from Parity's own output: a shot in Maya and Unreal before
+		// and after the fixes, the material comparison, `parity review`, `parity
+		// edit`, and the Unreal and Maya panels (built by F:/ParityReel/make_reel.py).
+		media: { type: 'video', video: '/media/parity-video.mp4', poster: '/media/parity-poster.jpg', runtime: '0:56' },
 		link: { href: 'https://github.com/sn-Victor/parity-pipeline', label: 'Read the write-up' },
 	},
 	{

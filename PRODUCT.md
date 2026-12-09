@@ -31,7 +31,7 @@ Headline (user-approved 2026-12-02): "Software engineer and CS student building 
 
 - Visitors skim on laptops and phones between other candidates.
 - Case studies live in public GitHub repos; the portfolio links out to them.
-- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for the three production case studies. Parity has no video; its frame compares two real renders from Parity itself.
+- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for the three production case studies. Parity's video is a 56 s reel made from its own output (the same shot in Maya and Unreal, the material comparison, `parity review`, `parity edit`, the Unreal and Maya panels), with a quiet music bed.
 
 ## Capabilities and Constraints
 
@@ -48,7 +48,7 @@ Headline (user-approved 2026-12-02): "Software engineer and CS student building 
 
 ## Evidence on Hand
 
-- Parity (independent, public repo github.com/sn-Victor/parity-pipeline): claims come from README.md and docs/DESIGN.md on its origin/main only, not from unmerged branches. Stated there: 38 validation rules run with the same code in Maya, Blender, Unreal and CI; the generated GLSL matches the NumPy reference within 1/255 across the nine library materials; `parity match` proves Maya and Blender exports give Unreal the same actors, materials, game data, lighting and camera; packages run in Maya 2027 and Unreal Engine 5.8 (by hand) and Blender 4.5 and 5.3 (automated). Comparison renders: scripts/render-parity-compare.py (measured 1/255 on 2026-12-02).
+- Parity (independent, public repo github.com/sn-Victor/parity-pipeline): claims come from README.md and docs/DESIGN.md on its origin/main only, not from unmerged branches. Stated there: 39 validation rules run with the same code in Maya, Blender, Unreal and CI; the generated GLSL matches the NumPy reference within 1/255 across the nine library materials; `parity match` proves Maya and Blender exports give Unreal the same actors, materials, game data, lighting and camera; packages run in Maya 2027 and Unreal Engine 5.8 (by hand) and Blender 4.5 and 5.3 (automated). Comparison renders: scripts/render-parity-compare.py (measured 1/255 on 2026-12-02).
 - Case studies (public repos):
   - Team Messaging Platform — github.com/sn-Victor/team-messaging-platform-case-study (video: media/messenger-demo.mp4)
   - Accounting Automation Pipeline — github.com/sn-Victor/accounting-automation-case-study (video: media/pipeline-demo.mp4)
