@@ -65,9 +65,10 @@ export const independent: Project[] = [
 		// The thumbnail is cropped from Parity's own reference render
 		// (scripts/render-parity-compare.py, then scripts/make-thumbs.py).
 		thumb: '/media/thumbs/parity.webp',
-		// A reel made from Parity's own output: a shot in Maya and Unreal before
-		// and after the fixes, the material comparison, `parity review`, `parity
-		// edit`, and the Unreal and Maya panels (built by F:/ParityReel/make_reel.py).
+		// A reel made from Parity's own output: the recorded Blender and Unreal
+		// sessions, the same shot in each app next to Unreal's game frame, the
+		// material comparison, `parity review`, `parity edit` and the Maya panel
+		// (built by F:/ParityReel/make_reel.py).
 		media: { type: 'video', video: '/media/parity-video.mp4', poster: '/media/parity-poster.jpg', runtime: '0:56' },
 		link: { href: 'https://github.com/sn-Victor/parity-pipeline', label: 'Read the write-up' },
 	},

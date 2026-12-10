@@ -31,7 +31,7 @@ Headline (user-approved 2026-12-02): "Software engineer and CS student building 
 
 - Visitors skim on laptops and phones between other candidates.
 - Case studies live in public GitHub repos; the portfolio links out to them.
-- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for the three production case studies. Parity's video is a 56 s reel made from its own output (the same shot in Maya and Unreal, the material comparison, `parity review`, `parity edit`, the Unreal and Maya panels), with a quiet music bed.
+- Demo videos (MP4, 1920×1080, 22 s, with music) and posters exist for the three production case studies. Parity's video is a 56 s reel made from its own output (recorded Blender and Unreal sessions, the same helmet in Blender, Maya and Unreal's game frame, a Maya shot next to Unreal's game frame, the material comparison, `parity review`, `parity edit`, the Maya panel), with a quiet music bed. Its Unreal frames are true game frames (re-cut 2026-12-09: the first cut's came from a broken scene capture).
 
 ## Capabilities and Constraints
 
