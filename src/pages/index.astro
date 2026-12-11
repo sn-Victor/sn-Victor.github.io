@@ -188,6 +188,12 @@ const navLinks = [
 										{p.link.label}
 										<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 									</a>
+									{p.extra && (
+										<a href={p.extra.href}>
+											{p.extra.label}
+											<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+										</a>
+									)}
 								</p>
 							)}
 						</div>
@@ -733,7 +739,7 @@ const navLinks = [
 		color: var(--faint);
 		font-size: 13.5px;
 	}
-	.read { margin-top: 12px; font-size: 14.5px; font-weight: 500; }
+	.read { margin-top: 12px; font-size: 14.5px; font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 	.read a {
 		display: inline-flex;
 		align-items: center;

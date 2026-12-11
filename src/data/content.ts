@@ -41,6 +41,8 @@ export type Project = {
 	// 16:9 thumbnail for the overview at the top (scripts/make-thumbs.py)
 	thumb: string;
 	link?: { href: string; label: string };
+	// a second link next to it, e.g. a longer video
+	extra?: { href: string; label: string };
 };
 
 // Independent projects: built on my own, not for an employer.
@@ -71,6 +73,9 @@ export const independent: Project[] = [
 		// (built by F:/ParityReel/make_reel.py).
 		media: { type: 'video', video: '/media/parity-video.mp4', poster: '/media/parity-poster.jpg', runtime: '0:56' },
 		link: { href: 'https://github.com/sn-Victor/parity-pipeline', label: 'Read the write-up' },
+		// A 5-minute silent walkthrough of each tool, with on-screen text
+		// (built by F:/ParityVideo/make_explainer.py).
+		extra: { href: '/media/parity-explained.mp4', label: 'Watch the 5-minute walkthrough' },
 	},
 	{
 		id: 'pressure-crew',
